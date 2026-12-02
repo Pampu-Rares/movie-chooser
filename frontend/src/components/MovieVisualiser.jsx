@@ -26,7 +26,7 @@ function MovieVisualizer({movie, roomId, handleClose}) {
                 setVoteRating(initialRating)
                 if(initialRating > 75) setRatingIcon('/voting-icons/vote-like.svg')
                 else if(initialRating > 40) setRatingIcon('/voting-icons/vote-meh.svg')
-                     else setRatingIcon('/voting-icons/vote-dislike.svg')
+                    else setRatingIcon('/voting-icons/vote-dislike.svg')
             }
             else setVoteRating(6.7)
             if(Object.hasOwn(movie, 'vote_count')) {
@@ -47,7 +47,17 @@ function MovieVisualizer({movie, roomId, handleClose}) {
     }, [movie])
 
     const handleGoogleSearch = () => {
-        socket.emit('google-search', movie.title)
+        socket.emit('google-search', movie.title + ' movie')
+    }
+
+    const addToWatchList = movie => {
+        const currentWatchlist = JSON.parse(localStorage.getItem('watchlist')) || []
+        if(!currentWatchlist.includes(movie)) {
+            currentWatchlist.push(movie)
+            localStorage.setItem('watchlist', JSON.stringify(currentWatchlist))
+        } else {
+            localStorage.setItem('watchlist', JSON.stringify(currentWatchlist.filter(watchListMovie => watchListMovie != movie)))
+        }
     }
 
     // movie-image may be already taken as id for img
@@ -78,7 +88,7 @@ function MovieVisualizer({movie, roomId, handleClose}) {
                 </div>
                 <div id='movie-visualizer-action-btns'>
                     <button id='search-on-google' onClick={() => setIsGoogleModalOpen(true)}>Search</button>
-                    <button id='watchlist'>Add to Watchlist</button>
+                    <button id='watchlist' onClick={() => addToWatchList(movie)}>Add to Watchlist</button>
                 </div>
                 <button id='close-movie-visualizer-btn' onClick={handleClose}>Close</button>
             </div>
