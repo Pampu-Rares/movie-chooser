@@ -13,7 +13,7 @@ function Navbar() {
     return (
         <nav>
             <div id='mobile-navbar' className='nav-mobile'>
-                <button id='open-mobile-navbar' onClick={handleNavbarOpen}>§</button>
+                <button id='open-mobile-navbar' onClick={handleNavbarOpen}>{!isBurgerOpen ? '☰' : '✖'}</button>
                 <div id='mobile-navbar-paths' className={isBurgerOpen ? 'open-navbar': 'closed-navbar'}>
                     <NavLink to={'/popularMovies'} id="popular-movies-link-mobile" onClick={() => setIsBurgerOpen(false)}>Popular movies</NavLink>
                     <NavLink to={'/createRoom'} onClick={() => setIsBurgerOpen(false)}>Create room</NavLink>
