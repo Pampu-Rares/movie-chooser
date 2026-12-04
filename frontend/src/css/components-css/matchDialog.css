@@ -4,8 +4,11 @@
     margin: auto;
     width: fit-content;
     height: fit-content;
+    max-height: 90vh;
+    overflow-y: scroll;
     padding: clamp(5px, 3vw, 20px);
     border: 5px solid var(--on-primary);
+    scrollbar-width: none;
 
     background-color: var(--accent);
     color: var(--on-accent);

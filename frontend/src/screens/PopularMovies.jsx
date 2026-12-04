@@ -4,12 +4,14 @@ import { useState, useEffect} from 'react'
 import { getPopularMovies, searchMovies } from '../services/serverFetches.js'
 import { socket } from '../services/socketLogic.js'
 import Loading from '../components/Loading.jsx'
+import MovieVisualizer from '../components/MovieVisualiser.jsx'
 
 function PopularMovies() {
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState('')
     const [movies, setMovies] = useState([])
     const [searchQuery, setSearchQuery] = useState('')
+    const [viewMovie, setViewMovie] = useState(null)
     // need to add popularMovies to localSession so no multiple fetches happen
 
     const performSearch = async (e) => {
@@ -89,25 +91,40 @@ function PopularMovies() {
         loadPopularMovies()
     }, [])
 
+    const handleMovieCardClick = movie => {
+        setViewMovie(movie)
+    }
+    const handleMovieVisualiserClose = () => {
+        setViewMovie(null)
+    }
+
     return (
-        <div id="popular-movies-page">
-            <h1>Popular Movies</h1>
-            <form id="search-movie-form" onSubmit={performSearch}>
-                <div id='search-bar-container'>
-                    <input id="search-bar" type='text' maxLength={30} value={searchQuery} onChange={e => setSearchQuery(e.target.value)} />
-                    <button id='delete-search' type='button' className={!searchQuery.length ? 'hidden' : ''} onClick={cleanSearchQuery}>X</button>
+        <>
+            {viewMovie ? (
+                <MovieVisualizer movie={viewMovie} handleClose={handleMovieVisualiserClose} />
+            ) : (
+                <div id="popular-movies-page">
+                    <h1>Popular Movies</h1>
+                    <form id="search-movie-form" onSubmit={performSearch}>
+                        <div id='search-bar-container'>
+                            <input id="search-bar" type='text' maxLength={30} value={searchQuery} onChange={e => setSearchQuery(e.target.value)} />
+                            <button id='delete-search' type='button' className={!searchQuery.length ? 'hidden' : ''} onClick={cleanSearchQuery}>X</button>
+                        </div>
+                        <button id="search-input-btn" type='submit'>⌕</button>
+                    </form>
+                    <div id="popular-movies-container">
+                        {error ? (
+                            <p id="error-message">{error}</p>
+                        ) : movies && movies.length ? (
+                            movies.map(movie => <MovieCard movie={movie} key={movie.id} onCardClick={() => handleMovieCardClick(movie)}/>)
+                        ) : !loading && <p>No results. Try searching for something else.</p>}
+                        {loading && <Loading />}
+                    </div>
                 </div>
-                <button id="search-input-btn" type='submit'>⌕</button>
-            </form>
-            <div id="popular-movies-container">
-                {error ? (
-                    <p id="error-message">{error}</p>
-                ) : movies && movies.length ? (
-                    movies.map(movie => <MovieCard movie={movie} key={movie.id} />)
-                ) : !loading && <p>No results. Try searching for something else.</p>}
-                {loading && <Loading />}
-            </div>
-        </div>
+            )}
+        </>
+        
+        
     )
 }
 

@@ -1,5 +1,6 @@
 .movie-card {
     background-color: var(--secondary);
+    cursor: pointer;
 
     width: clamp(40px, 70%, 300px);
     height: fit-content;
