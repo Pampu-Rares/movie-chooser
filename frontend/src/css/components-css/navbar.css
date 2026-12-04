@@ -70,6 +70,8 @@ nav>a:hover:not(#navbar-title) {
 }
 
 #mobile-navbar-paths {
+    border: 5px solid var(--on-primary);
+    border-top: none;
     position: absolute;
     z-index: 2;
     margin-top: 5px;

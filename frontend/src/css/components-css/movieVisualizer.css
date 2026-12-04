@@ -116,6 +116,7 @@
     overflow-y: scroll;
     color: var(--on-primary);
     grid-area: movie-description;
+    scrollbar-width: none;
 }
 
 #movie-visualizer-action-btns {

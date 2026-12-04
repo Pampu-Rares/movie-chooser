@@ -55,7 +55,7 @@ function MovieVisualizer({movie, roomId, handleClose}) {
     const handleGoogleSearch = () => {
         if(roomId)
             socket.emit('google-search', movie.title + ' movie')
-        else searchOnGoogle(movie.title + 'movie')
+        else searchOnGoogle(movie.title + ' movie')
     }
 
     const addToWatchList = movie => {
