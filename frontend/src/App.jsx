@@ -25,7 +25,7 @@ function App() {
           <Route path='/manageRoom' element={<RoomManager />} />
           <Route path='/joinRoom' element={<JoinRoom />} />
           <Route path='/joinedRoom' element={<JoinedRoom />} />
-          <Route path='/wishlist' element={<Watchlist />} />
+          <Route path='/watchlist' element={<Watchlist />} />
         </Routes>
       </main>
     </>

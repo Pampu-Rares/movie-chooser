@@ -18,7 +18,7 @@ function Navbar() {
                     <NavLink to={'/popularMovies'} id="popular-movies-link-mobile" onClick={() => setIsBurgerOpen(false)}>Popular movies</NavLink>
                     <NavLink to={'/createRoom'} onClick={() => setIsBurgerOpen(false)}>Create room</NavLink>
                     <NavLink to={'/joinRoom'} onClick={() => setIsBurgerOpen(false)}>Join room</NavLink>
-                    <NavLink to={'/wishlist'} onClick={() => setIsBurgerOpen(false)}>Wishlist</NavLink>
+                    <NavLink to={'/watchlist'} onClick={() => setIsBurgerOpen(false)}>Wishlist</NavLink>
                 </div>
             </div>
             <NavLink to={'/popularMovies'} id="popular-movies-link" className='nav-full'>Popular</NavLink>

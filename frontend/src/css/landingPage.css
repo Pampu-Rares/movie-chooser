@@ -8,7 +8,7 @@
     gap: clamp(15px, 2vw, 25px);
 }
 
-#landing-page-title, #landing-page-desc, #landing-page #photo-loader, #landing-page #create-room-btn, #landing-page #join-room-btn {
+#landing-page-title, #landing-page-desc, #landing-page #photo-loader, #landing-page #create-room-btn, #landing-page #join-room-btn, #landing-page #watchlist-btn {
     opacity: 1;
     transform: translateY(0);
     animation: fade-in 1s ease backwards;
@@ -41,12 +41,18 @@
 }
 
 #landing-page #play-buttons {
+    width: clamp(100px, 60vw, 600px);
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
     gap: clamp(5px, 30%, 25px);
     margin-top: 10px;
+
+    #join-room-btn, #create-room-btn {
+        width: 8ch;
+    }
 }
 
 #landing-page #play-buttons button {
@@ -56,6 +62,7 @@
     background-color: var(--accent);
     color: var(--on-accent);
     border: 3px solid var(--primary);
+
 }
 
 #landing-page #play-buttons button:hover {
@@ -68,6 +75,10 @@
 
 #landing-page #create-room-btn {
     animation-delay: 1.3s;
+}
+
+#landing-page #watchlist-btn {
+    animation-delay: 1.4s;
 }
 
 #landing-page .hidden {

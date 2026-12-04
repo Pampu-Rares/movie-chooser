@@ -75,6 +75,7 @@ function LandingPage() {
             <div id="play-buttons">
                 <button id="join-room-btn" onClick={() => navigate('/joinRoom')}>Join</button>
                 <button id="create-room-btn" onClick={() => navigate('/createRoom')}>Create</button>
+                <button id='watchlist-btn' onClick={() => navigate('/watchlist')}>Watchlist</button>
             </div>
         </div>
     )

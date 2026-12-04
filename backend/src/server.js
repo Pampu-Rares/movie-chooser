@@ -48,7 +48,7 @@ const server = app.listen(PORT, () => {
 const io = new Server(server, {
     path: '/movieFinderGame/',
     cors: {
-        origin: '*'
+        origin: process.env.FRONTEND_URL
     },
     connectionStateRecovery: {
         maxDisconnectionDuration: 2 * 60 * 1000
