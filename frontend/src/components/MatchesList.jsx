@@ -36,7 +36,7 @@ function MatchesList({ matches, roomCode}) {
         <div id='matches-container'>
             <p id='end-message'>You went through all of the movies</p>
             {matches.length === 0 ? (
-                <div>
+                <div id='no-match'>
                     <p>It seems you haven't found a movie to watch yet. {isAdmin ? 'Play again?' : ''}</p>
                     {isAdmin && <button id='play-again-btn' onClick={handlePlayAgain}>Play Again</button>}
                 </div>

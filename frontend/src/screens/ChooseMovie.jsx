@@ -35,6 +35,7 @@ function ChooseMovieGame() {
       movie: null
     })
     const [matchesList, setMatchesList] = useState([])
+    const [showMatchList, setShowMatchList] = useState(null)
     const [roundsPlayed, setRoundsPlayed] = useState(0)
     const [waitingForOthers, setWaitingForOthers] = useState(false)
     const [loading, setLoading] = useState(true) // need to implement this
@@ -117,6 +118,7 @@ function ChooseMovieGame() {
     useEffect(() => {
         const handleMovies = (movies, isNewRound, handleMatches) => {
           //console.log('Received movies')
+          setShowMatchList(false)
           setLoading(false)
           let actualMovies = movies
           if(isNewRound) {
@@ -175,6 +177,7 @@ function ChooseMovieGame() {
         //console.log('Received matches')
         //console.log(matches, allMovies)
         setLoading(false)
+        setShowMatchList(true)
         setMatchesList(matches.map(movieId => {
           for(const movie of allMovies) {
             if(movieId === movie.id) return movie
@@ -242,7 +245,7 @@ function ChooseMovieGame() {
         <div id='movie-finder-container'>
           <div id='game-container' className={currentMatch.isMatch || error || loading ? 'blur' : ''}>
               <p>Socket id: {socketId}</p>
-              {matchesList.length ? (
+              {showMatchList ? (
                 <MatchesList matches={matchesList} roomCode={roomCode}/>
               ) : waitingForOthers ? (
                   <div id='waiting-others'>
