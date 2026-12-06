@@ -4,8 +4,11 @@
     margin: auto;
     width: fit-content;
     height: fit-content;
+    max-height: 90vh;
+    overflow-y: scroll;
     padding: clamp(5px, 3vw, 20px);
     border: 5px solid var(--on-primary);
+    scrollbar-width: none;
 
     background-color: var(--accent);
     color: var(--on-accent);
@@ -19,7 +22,7 @@
         "skip";
     align-items: center;
     justify-items: center;
-    gap: 10px;
+    gap: auto;
 
     transition: opacity 0.8s ease;
 }
@@ -35,7 +38,7 @@
 #poster-container {
     grid-area: poster;
 
-    width: clamp(20px, 70vw, 400px);
+    width: clamp(20px, 40vw, 400px);
     border-radius: 20px;
     overflow: hidden;
 }
