@@ -198,21 +198,21 @@ function ChooseMovieGame() {
 
       const handleMatchesList = (matches) => {
         //console.log('Received matches')
-        //console.log(matches, allMovies)
+        console.log('Matches:', matches, allMovies)
         setLoading(false)
-        setShowMatchList(true)
         setMatchesList(matches.map(movieId => {
           for(const movie of allMovies) {
             if(movieId === movie.id) return movie
           }
         }))
+        setShowMatchList(true)
       }
       
       socket.on('matches-list', handleMatchesList)
       return () => {
         socket.off('matches-list', handleMatchesList)
       }
-    }, [roundsPlayed])
+    }, [roundsPlayed, allMovies.length])
 
     const nextMovie = () => {
         const newIndex = currentMovieOption.index + 1
@@ -293,7 +293,7 @@ function ChooseMovieGame() {
               <button id='room-action-button' className={isAdmin ? "delete-room" : "exit-room"} onClick={handleRoomChange}>{isAdmin ? "Delete Room" : "Leave Room"}</button>
               <p>Socket id: {socketId}</p>
               {showMatchList ? (
-                <MatchesList matches={matchesList} roomCode={roomCode}/>
+                <MatchesList matches={matchesList} roomCode={roomCode} onMatchClick={match => setVisualisedMovie(match)}/>
               ) : waitingForOthers ? (
                   <div id='waiting-others'>
                     <h3>Waiting for the others to finish</h3>

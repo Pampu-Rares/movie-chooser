@@ -4,7 +4,7 @@ import MovieCard from "./MovieCard"
 import { socket } from '../services/socketLogic'
 import { useNavigate } from 'react-router-dom'
 
-function MatchesList({ matches, roomCode}) {
+function MatchesList({ matches, roomCode, onMatchClick}) {
     const navigate = useNavigate()
     const [isAdmin, setIsAdmin] = useState(false)
 
@@ -19,6 +19,7 @@ function MatchesList({ matches, roomCode}) {
     useEffect(() => {
         const roomAdmin = sessionStorage.getItem('room')
         if(roomAdmin) setIsAdmin(true)
+        console.log(matches)
     }, [])
 
     useEffect(() => {
@@ -43,7 +44,7 @@ function MatchesList({ matches, roomCode}) {
             ) : (
                 <>
                     <div id='matches-list'>
-                        {matches.map(movie => (movie && <MovieCard movie={movie} key={movie.id} />))}
+                        {matches.map(movie => (movie && <MovieCard movie={movie} onCardClick={() => onMatchClick(movie)} key={movie.id} />))}
                     </div>
                     {isAdmin && <button id='play-again-btn' onClick={handlePlayAgain}>Play Again</button> }
                 </>
