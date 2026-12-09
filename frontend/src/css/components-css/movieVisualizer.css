@@ -18,6 +18,7 @@
 }
 
 #movie-visualizer-container {
+    scrollbar-width: none;
     width: fit-content;
     max-width: 80vw;
     height: fit-content;
@@ -56,9 +57,12 @@
 
 #movie-visualizer-container #rating-div {
     grid-area: movie-rating;
+    width: 100%;
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
 }
 
 #movie-visualizer-container #rating-score-container {
@@ -68,6 +72,11 @@
     align-items: center;
     font-weight: bold;
     font-size: 1.1rem;
+    margin-right: 20px;
+
+    #rating-score-span {
+        margin-top: -4px; /* this is a fixed value - it shouldn't be */
+    }
 
     #rating-icon-container {
         width: 40px;
@@ -90,9 +99,6 @@
         margin-right: 5px;
     }
 
-    #vote-count-icon {
-        width: 30%;
-    }
 }
 
 #movie-visualizer-image-container {
@@ -221,6 +227,12 @@
     }
 }
 
+@media (max-width: 599px) {
+    #movie-visualizer-container #vote-count-icon {
+        width: clamp(10px,20%,40px);
+    }
+}
+
 @media (min-width: 600px) {
     #movie-visualizer-container {
         grid-template-columns: repeat(3, 1fr);
@@ -232,6 +244,10 @@
         "movie-poster movie-rating movie-action-buttons"
         "close-visualizer-btn close-visualizer-btn close-visualizer-btn";
 
+    }
+
+    #movie-visualizer-container #vote-count-icon {
+        width: clamp(35px,50%,50px);
     }
 
     #movie-visualizer-container #vote-count-container, #movie-visualizer-container #vote-count-container {
@@ -249,7 +265,7 @@
     }
 
     #close-movie-visualizer-btn {
-        padding:  15px 30%;
+        padding:  15px 42%;
     }
 
 

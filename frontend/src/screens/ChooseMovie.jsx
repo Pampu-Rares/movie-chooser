@@ -38,6 +38,7 @@ function ChooseMovieGame() {
     })
     const [visualisedMovie, setVisualisedMovie] = useState(null)
     const [matchesList, setMatchesList] = useState([])
+    const [showMatchList, setShowMatchList] = useState(null)
     const [roundsPlayed, setRoundsPlayed] = useState(0)
     const [waitingForOthers, setWaitingForOthers] = useState(false)
     const [isAdmin, setIsAdmin] = useState(false)
@@ -140,6 +141,7 @@ function ChooseMovieGame() {
     useEffect(() => {
         const handleMovies = (movies, isNewRound, handleMatches) => {
           //console.log('Received movies')
+          setShowMatchList(false)
           setLoading(false)
           let actualMovies = movies
           if(isNewRound) {
@@ -196,20 +198,21 @@ function ChooseMovieGame() {
 
       const handleMatchesList = (matches) => {
         //console.log('Received matches')
-        //console.log(matches, allMovies)
+        console.log('Matches:', matches, allMovies)
         setLoading(false)
         setMatchesList(matches.map(movieId => {
           for(const movie of allMovies) {
             if(movieId === movie.id) return movie
           }
         }))
+        setShowMatchList(true)
       }
       
       socket.on('matches-list', handleMatchesList)
       return () => {
         socket.off('matches-list', handleMatchesList)
       }
-    }, [roundsPlayed])
+    }, [roundsPlayed, allMovies.length])
 
     const nextMovie = () => {
         const newIndex = currentMovieOption.index + 1
@@ -289,8 +292,8 @@ function ChooseMovieGame() {
           <div id='game-container' className={currentMatch.isMatch || visualisedMovie || error || loading ? 'blur' : ''}>
               <button id='room-action-button' className={isAdmin ? "delete-room" : "exit-room"} onClick={handleRoomChange}>{isAdmin ? "Delete Room" : "Leave Room"}</button>
               <p>Socket id: {socketId}</p>
-              {matchesList.length ? (
-                <MatchesList matches={matchesList} roomCode={roomCode}/>
+              {showMatchList ? (
+                <MatchesList matches={matchesList} roomCode={roomCode} onMatchClick={match => setVisualisedMovie(match)}/>
               ) : waitingForOthers ? (
                   <div id='waiting-others'>
                     <h3>Waiting for the others to finish</h3>

@@ -19,6 +19,12 @@
     display: inline-block;
 }
 
+#matches-container #no-match {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
 #matches-container #play-again-btn {
     margin-top: 10px;
     font-size: 1.1rem;
