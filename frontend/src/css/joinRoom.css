@@ -57,6 +57,27 @@
     transform: scale(1.04);
 }
 
+@media (prefers-color-scheme: light) {
+    #join-room-form {
+        background-color: var(--surface-color);
+    }
+
+    #join-room-form label {
+        color: var(--text-color);
+    }
+
+    #join-room-form input {
+        background-color: var(--surface-muted);
+        color: var(--text-color);
+        border-color: var(--border-color);
+    }
+
+    #join-room-form button {
+        background-color: var(--primary);
+        border-color: var(--primary);
+    }
+}
+
 @media (max-width:330px) {
     #join-room-form button {
         font-size: 1rem;

@@ -199,6 +199,36 @@
     pointer-events: none;
 }
 
+@media (prefers-color-scheme: light) {
+    #movie-visualizer-container,
+    #search-on-google-modal {
+        background-color: var(--surface-color);
+        color: var(--text-color);
+    }
+
+    #movie-visualizer-description {
+        color: var(--text-color);
+    }
+
+    #movie-visualizer-release-date,
+    #movie-visualizer-container #vote-count-container {
+        color: var(--muted-text-color);
+    }
+
+    #movie-visualizer-action-btns button {
+        background-color: var(--primary);
+        border-color: var(--primary);
+    }
+
+    #close-movie-visualizer-btn {
+        border-color: var(--border-color);
+    }
+
+    #continue-with-google-search {
+        background-color: var(--primary);
+    }
+}
+
 @media (max-width: 450px) {
     #movie-visualizer-container {
         font-size: 0.6rem;

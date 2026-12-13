@@ -83,6 +83,29 @@
     opacity: 1;
 }
 
+@media (prefers-color-scheme: light) {
+    #match-dialog {
+        background-color: var(--surface-color);
+        color: var(--text-color);
+        border-color: var(--border-color);
+    }
+
+    #match-dialog button {
+        border-color: var(--border-color);
+    }
+
+    #match-dialog #check-out-movie {
+        background-color: var(--primary);
+        color: var(--on-primary);
+        border-color: var(--primary);
+    }
+
+    #match-dialog #skip {
+        background-color: var(--secondary);
+        color: var(--text-color);
+    }
+}
+
 @media (min-width: 720px) {
     #match-dialog {
         grid-template-areas: 

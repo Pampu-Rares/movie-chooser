@@ -38,6 +38,12 @@
     margin-top: auto;
 }
 
+@media (prefers-color-scheme: light) {
+    .movie-card .release-date {
+        color: var(--muted-text-color);
+    }
+}
+
 @media (min-width: 720px) {
     .movie-card {
         height: clamp(80px, 65vh,525px);

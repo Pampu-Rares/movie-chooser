@@ -251,6 +251,62 @@
     pointer-events: all;
 }
 
+@media (prefers-color-scheme: light) {
+    #create-room-container #create-room-form,
+    #create-room-container #set-name {
+        background-color: var(--surface-color);
+    }
+
+    #create-room-container #set-name,
+    #create-room-container h3 {
+        color: var(--text-color);
+    }
+
+    #create-room-container #set-name,
+    #create-room-container #movie-source,
+    #create-room-container #personal-options-checkbox,
+    #create-room-container #room-password,
+    #create-room-container #username-input,
+    #create-room-container #buttons-div #cancel,
+    #create-room-container #ms-all,
+    #create-room-container #ms-disney,
+    #create-room-container #personal-options-checkbox p:first-of-type {
+        border-color: var(--border-color);
+    }
+
+    #create-room-container #movie-source,
+    #create-room-container #personal-options-checkbox {
+        background-color: var(--surface-muted);
+    }
+
+    #create-room-container #movie-source p:not(.selected),
+    #create-room-container #personal-options-checkbox p:not(.selected) {
+        color: var(--text-color);
+    }
+
+    #create-room-container .selected {
+        background-color: var(--primary);
+        color: var(--on-primary);
+    }
+
+    #create-room-container #room-password,
+    #create-room-container #username-input {
+        background-color: var(--surface-color);
+        color: var(--text-color);
+    }
+
+    #create-room-container #room-password::placeholder {
+        /* Retain the existing placeholder opacity with a darker base color. */
+        color: #101b40;
+    }
+
+    #create-room-container #buttons-div #enter-username {
+        background-color: var(--primary);
+        color: var(--on-primary);
+        border-color: var(--primary);
+    }
+}
+
 @media (max-width: 330px) {
     #create-room-container {
         font-size: 0.8rem;

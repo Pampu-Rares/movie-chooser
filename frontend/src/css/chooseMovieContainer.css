@@ -45,3 +45,17 @@
 #game-container .delete-room:hover, #game-container .exit-room:hover {
     transform: scale(1.08);
 }
+
+@media (prefers-color-scheme: light) {
+    #game-container #room-action-button {
+        border-color: var(--primary);
+    }
+
+    #game-container .delete-room {
+        background-color: var(--danger-color);
+    }
+
+    #game-container #room-action-button.delete-room {
+        border-color: var(--danger-color);
+    }
+}

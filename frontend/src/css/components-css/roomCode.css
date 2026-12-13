@@ -50,3 +50,17 @@
         flex-direction: row;
     }
 }
+
+@media (prefers-color-scheme: light) {
+    #code-and-password-container {
+        background-color: var(--surface-color);
+        border-color: var(--border-color);
+    }
+
+    #room-code-container,
+    #room-password-container,
+    #room-code-container p:first-of-type,
+    #room-password-container p:first-of-type {
+        color: var(--text-color);
+    }
+}

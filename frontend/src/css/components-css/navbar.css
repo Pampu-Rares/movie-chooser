@@ -107,6 +107,33 @@ nav>a:hover:not(#navbar-title) {
     display: none;
 }
 
+@media (prefers-color-scheme: light) {
+    nav a.active:not(#navbar-title) {
+        background-color: var(--surface-color);
+        color: var(--primary);
+    }
+
+    #mobile-navbar-paths {
+        background-color: var(--surface-color);
+        border-color: var(--border-color);
+    }
+
+    #mobile-navbar .open-navbar,
+    #mobile-navbar-paths a:not(:last-child) {
+        border-color: var(--border-color);
+    }
+
+    #mobile-navbar-paths a {
+        color: var(--text-color);
+    }
+
+    #mobile-navbar-paths a:hover,
+    #mobile-navbar-paths a.active {
+        background-color: var(--surface-muted);
+        color: var(--primary);
+    }
+}
+
 @media (max-width: 240px) {
     nav {
         font-size: 0.6rem;

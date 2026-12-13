@@ -55,6 +55,13 @@
     user-select: none;
 }
 
+@media (prefers-color-scheme: light) {
+    #room-manager-container #delete-room {
+        background-color: var(--danger-color);
+        border-color: var(--danger-color);
+    }
+}
+
 @media (max-width: 380px) {
     #room-manager-container {
         font-size: 0.7rem;
