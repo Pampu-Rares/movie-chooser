@@ -235,9 +235,9 @@
 }
 #create-room-container #buttons-div #cancel {
     margin: 0;
-    background-color: var(--secondary);
+    background-color: var(--primary);
     font-size: 1rem;
-    color: var(--text-color);
+    color: var(--on-primary);
     border: 3px solid var(--background-color);
 }
 
@@ -305,6 +305,18 @@
         color: var(--on-primary);
         border-color: var(--primary);
     }
+
+    #create-room-container #buttons-div #enter-username {
+        background-color: var(--primary);
+        color: var(--on-accent);
+        border: 3px solid var(--background-color);
+    }
+    #create-room-container #buttons-div #cancel {
+        background-color: var(--secondary);
+        color: var(--on-secondary);
+        border: 3px solid var(--background-color);
+    }
+
 }
 
 @media (max-width: 330px) {

@@ -20,11 +20,12 @@
 #movie-visualizer-container {
     scrollbar-width: none;
     width: fit-content;
-    max-width: 80vw;
+    max-width: 70vw;
     height: fit-content;
     max-height: 90vh;
     overflow-y: scroll;
     padding: clamp(2px, 3vw, 20px);
+    border: 5px solid var(--accent);
     border-radius: 15px;
     background-color: var(--primary);
     color: var(--on-primary);
@@ -149,13 +150,16 @@
     font-size: 1.0rem;
     width: fit-content;
     max-width: 100%;
+    height: fit-content;
     justify-self: center;
+    align-self: center;
 }
 
 #search-on-google-modal {
     position: absolute;
     margin: auto;
     padding: clamp(3px, 2vw, 15px);
+    border: 5px solid var(--accent);
     border-radius: 15px;
     background-color: var(--secondary);
     color: var(--text-color);
