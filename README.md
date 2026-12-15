@@ -269,15 +269,11 @@ Room state exists only in one backend process. Restarts, including development w
 | Refreshing a deployed route returns 404 | Add the frontend fallback to `index.html`; use the included rewrite on Vercel. |
 | A room disappears after reconnecting | It may have been deleted, lost during a server restart, or expired after the host disconnected. Create or join a new room. |
 | Watchlist is empty on another device or domain | Saved movies belong to the browser's `localStorage` for that site origin. |
-<!-->
-## Current Limitations
 
-- **Temporary rooms:** Socket.IO recovery is configured for two minutes, but application cleanup runs after a one-minute disconnect. A host timeout deletes the room; another participant's timeout removes that participant. Recovery is therefore limited by the shorter application timeout.
-- **Basic room protection:** room passwords are stored in memory as plain text, passed through the room-creation URL, and logged by the backend. Host actions are exposed in the UI, but socket handlers do not consistently enforce host authorization or validate votes. The current controls do not provide strong access control.
-- **Discovery retries:** game discovery has no retry limit or timeout of its own when too few qualifying movies are available. Results and provider availability depend on TMDB and the country lookup.
+## Current Limitations
 - **Unimplemented option:** the create-room screen displays an option to add personal movie choices, but it is not wired up.
-- **Browser-only persistence:** watchlists have no account sync, and room/voting state depends on the current browser session. The watchlist screen also references `socket` without importing it in its room-cleanup branch, which can fail if room session data is still present.
-<!-->
+- **Browser-only watchlist persistence:** watchlists have no account sync, and room/voting state depends on the current browser session.
+- **Basic room protection:** room passwords are stored in memory as plain text, passed through the room-creation URL, and logged by the backend. Host actions are exposed in the UI, but socket handlers do not consistently enforce host authorization or validate votes. The current controls do not provide strong access control. This being only a game, it doesn't necessarily require better security.
 ## License
 
 This project is licensed under the **Source-Available Non-Commercial License**.

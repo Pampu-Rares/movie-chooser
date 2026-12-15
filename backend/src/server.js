@@ -51,7 +51,7 @@ const io = new Server(server, {
         origin: process.env.FRONTEND_URL
     },
     connectionStateRecovery: {
-        maxDisconnectionDuration: 2 * 60 * 1000
+        maxDisconnectionDuration: 1 * 60 * 1000
     }
 })
 
