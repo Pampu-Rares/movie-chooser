@@ -2,6 +2,7 @@ import '../css/wishlistPage.css'
 import { useEffect, useState } from "react";
 import MovieCard from "../components/MovieCard";
 import MovieVisualizer from '../components/MovieVisualiser';
+import { socket } from '../services/socketLogic';
 
 function Watchlist() {
     const [movies, setMovies] = useState([])

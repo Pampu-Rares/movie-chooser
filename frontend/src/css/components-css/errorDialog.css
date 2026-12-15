@@ -24,3 +24,10 @@
     background-color: var(--primary);
     color: var(--on-primary);
 }
+
+@media (prefers-color-scheme: light) {
+    #error-dialog {
+        background-color: var(--surface-color);
+        border-color: var(--border-color);
+    }
+}

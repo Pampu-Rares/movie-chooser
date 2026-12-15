@@ -56,3 +56,13 @@
     padding: 10px 7px; /*calc(10px - clamp(5px, 1%, 10px)) */
     cursor: pointer;
 }
+
+@media (prefers-color-scheme: light) {
+    #users-container {
+        background-color: var(--surface-color);
+    }
+
+    #users-container .kick {
+        background-color: var(--danger-color);
+    }
+}

@@ -20,11 +20,12 @@
 #movie-visualizer-container {
     scrollbar-width: none;
     width: fit-content;
-    max-width: 80vw;
+    max-width: 70vw;
     height: fit-content;
     max-height: 90vh;
     overflow-y: scroll;
     padding: clamp(2px, 3vw, 20px);
+    border: 5px solid var(--accent);
     border-radius: 15px;
     background-color: var(--primary);
     color: var(--on-primary);
@@ -149,13 +150,16 @@
     font-size: 1.0rem;
     width: fit-content;
     max-width: 100%;
+    height: fit-content;
     justify-self: center;
+    align-self: center;
 }
 
 #search-on-google-modal {
     position: absolute;
     margin: auto;
     padding: clamp(3px, 2vw, 15px);
+    border: 5px solid var(--accent);
     border-radius: 15px;
     background-color: var(--secondary);
     color: var(--text-color);
@@ -197,6 +201,36 @@
     opacity: 0;
     user-select: none;
     pointer-events: none;
+}
+
+@media (prefers-color-scheme: light) {
+    #movie-visualizer-container,
+    #search-on-google-modal {
+        background-color: var(--surface-color);
+        color: var(--text-color);
+    }
+
+    #movie-visualizer-description {
+        color: var(--text-color);
+    }
+
+    #movie-visualizer-release-date,
+    #movie-visualizer-container #vote-count-container {
+        color: var(--muted-text-color);
+    }
+
+    #movie-visualizer-action-btns button {
+        background-color: var(--primary);
+        border-color: var(--primary);
+    }
+
+    #close-movie-visualizer-btn {
+        border-color: var(--border-color);
+    }
+
+    #continue-with-google-search {
+        background-color: var(--primary);
+    }
 }
 
 @media (max-width: 450px) {

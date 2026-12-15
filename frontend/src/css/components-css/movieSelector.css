@@ -123,6 +123,31 @@
     }
 }
 
+@media (prefers-color-scheme: light) {
+    #swiper-container #movie-selector {
+        background-color: var(--surface-color);
+        color: var(--text-color);
+    }
+
+    #swiper-container #movie-description {
+        color: var(--text-color);
+    }
+
+    #swiper-container #see-details {
+        border-color: var(--border-color);
+    }
+
+    #swiper-container #dislike-btn {
+        background-color: var(--danger-color);
+        border-color: var(--danger-color);
+    }
+
+    #swiper-container #like-btn {
+        background-color: var(--success-color);
+        border-color: var(--success-color);
+    }
+}
+
 @media (min-width: 580px) {
     #swiper-container #movie-poster-container {
         width: 70%;

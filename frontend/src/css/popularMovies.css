@@ -98,6 +98,22 @@
     opacity: 0;
 }
 
+@media (prefers-color-scheme: light) {
+    #popular-movies-page #search-bar {
+        background-color: var(--surface-color);
+        color: var(--text-color);
+        border-color: var(--border-color);
+    }
+
+    #popular-movies-page #delete-search {
+        color: var(--muted-text-color);
+    }
+
+    #popular-movies-page #search-input-btn {
+        border-color: var(--primary);
+    }
+}
+
 @media (max-width: 240px) {
     #popular-movies-page {
         font-size: 0.8rem;

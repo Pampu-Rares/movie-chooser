@@ -1,18 +1,23 @@
 :root {
+  color-scheme: light dark;
   font-family: Arial, Helvetica, sans-serif;
   font-size: clamp(20px, 3vw, 25px);
 
-  --background-color: #F4F7FC;
-  --text-color: #101B40;
-  --on-primary: var(--background-color);
-  --primary: #4463c9;
-  --secondary: #91a5e5;
-  --accent: #6987ed;
-  --on-accent: var(--background-color);
+  --background-color: #f5f7fb;
+  --text-color: #1c2945;
+  --on-primary: #ffffff;
+  --primary: #3658b5;
+  --secondary: #e4eafb;
+  --accent: #284696;
+  --on-accent: #ffffff;
 }
 
 *, *::before, *::after {
   box-sizing: border-box;
+}
+
+html, body {
+  background-color: var(--background-color);
 }
 
 body {
@@ -56,6 +61,31 @@ button {
 
 button:hover {
   transform: scale(1.1);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --surface-color: #ffffff;
+    --surface-muted: #edf1fa;
+    --border-color: #bac8e2;
+    --muted-text-color: #52617a;
+    --button-shadow-color: #b3c0d8;
+    --danger-color: #b42338;
+    --success-color: #167149;
+  }
+
+  button {
+    border-color: var(--primary);
+    box-shadow: var(--button-shadow-color) 2px 2px;
+  }
+
+  :focus-visible {
+    outline-color: var(--primary);
+  }
+
+  input::placeholder {
+    color: var(--muted-text-color);
+  }
 }
 
 @media  (prefers-color-scheme: dark) {

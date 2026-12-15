@@ -55,6 +55,13 @@
     opacity: 0;
 }
 
+@media (prefers-color-scheme: light) {
+    #kicked-out-dialog {
+        background-color: var(--surface-color);
+        border-color: var(--border-color);
+    }
+}
+
 @media (max-width: 380px) {
     #joined-room-container {
         font-size: 0.7rem;
